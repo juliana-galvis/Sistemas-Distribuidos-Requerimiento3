@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reacciones Musicales</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <script src="animaciones.js" defer></script>
+    <script src="funciones.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="card">
+        <h1>🎵 Reacciones Musicales</h1>
+
+        <div class="conexion">
+            <input
+                type="text"
+                id="nicknameOrigen"
+                placeholder="Nickname">
+
+            <input
+                type="text"
+                id="idCancion"
+                placeholder="ID canción">
+
+            <button id="btnConectar" onclick="conectar()">
+                Conectar
+            </button>
+
+            <button
+                id="btnDesconectar"
+                onclick="desconectar()"
+                disabled>
+                Desconectar
+            </button>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <h2>Reacciones</h2>
+
+        <div class="reacciones">
+
+            <button
+                class="emoji-btn"
+                onclick="enviarReaccionServidor('👍')"
+                disabled
+                data-control="reaccion">
+                👍
+            </button>
+
+            <button
+                class="emoji-btn"
+                onclick="enviarReaccionServidor('❤️')"
+                disabled
+                data-control="reaccion">
+                ❤️
+            </button>
+
+            <button
+                class="emoji-btn"
+                onclick="enviarReaccionServidor('😊')"
+                disabled
+                data-control="reaccion">
+                😊
+            </button>
+
+            <button
+                class="emoji-btn"
+                onclick="enviarReaccionServidor('😐')"
+                disabled
+                data-control="reaccion">
+                😐
+            </button>
+
+        </div>
+
+        <div class="acciones">
+
+            <button
+                class="accion-btn"
+                onclick="enviarPausaServidor(true)"
+                disabled
+                data-control="pausa">
+                ⏸️ Pausar
+            </button>
+
+            <button
+                class="accion-btn"
+                onclick="enviarPausaServidor(false)"
+                disabled
+                data-control="pausa">
+                ▶️ Reanudar
+            </button>
+
+            <button
+                class="accion-btn"
+                onclick="enviarInicioServidor()"
+                disabled
+                data-control="inicio">
+                🎶 Iniciar
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="eventos">
+
+        <div class="panel">
+            <h3>Inicios</h3>
+            <div id="divInicio" class="contenedor"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Pausas</h3>
+            <div id="divPausa" class="contenedor"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Reacciones</h3>
+            <div id="divReacciones" class="contenedor"></div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

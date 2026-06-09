@@ -1,0 +1,25 @@
+# --- Frontend (Node / Webpack) ---
+node_modules/
+dist/
+cliente_html/bundle.js
+
+# --- Servidores en Go ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# --- Servidor / Administrador Java ---
+.metadata/
+bin/
+*.class
+.classpath
+.project
+.settings/
+*.jar
+
+# --- Entorno y Logs ---
+*.log
+.DS_Store

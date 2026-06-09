@@ -1,5 +1,6 @@
 package co.edu.unicauca.main;
 
+import java.net.ServerSocket;
 import java.rmi.Naming;
 import java.rmi.registry.LocateRegistry;
 import java.util.List;
@@ -14,14 +15,15 @@ import co.edu.unicauca.utilidades.UtilidadesConsola;
 
 public class MainAdmin {
 
-    private static final String IP_SERVIDOR_AUDIOS = "192.168.18.54";
-    private static final String IP_SERVIDOR_STREAMING = "192.168.18.54";
-    private static final String IP_ADMIN = "192.168.18.32";
+    private static final String IP_SERVIDOR_AUDIOS = "192.168.56.102";
+    private static final String IP_SERVIDOR_STREAMING = "192.168.56.102";
+    private static final String IP_ADMIN = "192.168.56.1";
 
     public static void main(String[] args) {
         // Leer puertos desde argumentos
-        int puertoCallback = args.length > 0 ? Integer.parseInt(args[0]) : 9090;
-        int puertoRMI = args.length > 1 ? Integer.parseInt(args[1]) : 1099;
+        int puertoCallback = obtenerPuertoLibre();
+        int puertoRMI = obtenerPuertoLibre();
+        
 
         System.out.println("=======================================");
         System.out.println("   Administrador — Spotify Unicauca    ");
@@ -41,7 +43,7 @@ public class MainAdmin {
             ServidorCallbackHTTP servidorCallback = new ServidorCallbackHTTP(puertoCallback);
             servidorCallback.iniciar();
 
-            String urlCallbackAdmin = "http://" + IP_ADMIN + ":" + puertoCallback;
+            String urlCallbackAdmin = "http://" + IP_ADMIN + ":" + puertoCallback + "/notificar";
             fachada.registrarCallbackEnStreaming(urlCallbackAdmin);
             mostrarMenu(fachada);
 
@@ -145,6 +147,14 @@ public class MainAdmin {
             System.out.println("Objetos RMI publicados en localhost:" + puertoRMI);
         } catch (Exception e) {
             System.out.println("Aviso RMI (puede que el puerto ya esté en uso): " + e.getMessage());
+        }
+    }
+
+    private static int obtenerPuertoLibre() {
+        try (ServerSocket socket = new ServerSocket(0)) {
+            return socket.getLocalPort(); // devuelve un puerto libre
+        } catch (Exception e) {
+            throw new RuntimeException("No se pudo obtener un puerto libre", e);
         }
     }
 }
